@@ -131,6 +131,16 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 - **Vérification effectuée** : validation vnu.jar : 0 erreur ; test dans le navigateur : menu replié sous 992 px, ouverture par le bouton « ☰ », lien « Équipements » mis en évidence.
 - **Apprentissage** :
 
+### Échange n° 8
+
+- **Partie / niveau** : partie 3, niveau 2
+- **Essai seul avant le prompt** : `formulaire.html` habillée moi-même avec Bootstrap : carte centrée (`row justify-content-center`, `col-md-8 col-lg-7`), `form-label`, `form-control` et `form-select` sur tous les champs, dates côte à côte avec `col-md-6`, bouton plein `btn-primary` dans `d-grid`.
+- **Prompt envoyé** : « J'ai fini formulaire.html, vérifie mon code », puis « Applique-les » (Claude)
+- **Réponse retenue** : formulaire conforme au cahier des charges (points 5 et 6) ; corrections appliquées par l'IA à ma demande : même barre `navbar` que `liste.html` avec « Nouveau prêt » en lien actif, ajout du lien vers `css/style.css`, pied de page discret identique à `liste.html`, ligne vide avant `<!DOCTYPE html>` retirée.
+- **Réponse rejetée ou modifiée** : remarque sur le `placeholder` « Entrez votre nom » non appliquée pour l'instant.
+- **Vérification effectuée** : validation vnu.jar des deux pages : 0 erreur ; navigation identique sur `liste.html` et `formulaire.html` (seul le lien actif change). Rendu Bootstrap à vérifier dans mon navigateur (bloqué dans l'aperçu de l'IA).
+- **Apprentissage** :
+
 *(Dupliquez le bloc autant de fois que nécessaire.)*
 
 ---
