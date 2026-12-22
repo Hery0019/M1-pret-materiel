@@ -33,7 +33,7 @@ Une ligne par étape, remplie pendant le travail.
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
 | 01:40 | 1 | `liste.html` écrite à la main : squelette complété, 4 équipements (dont un « Prêté » et un « En panne »), ajout d'une légende (`caption`), de `scope="col"` et d'un `tfoot` | Attribut `border="1"` obsolète en HTML5 ; validateur W3C en ligne indisponible (503) | `border` retiré ; page validée avec le Nu Html Checker (vnu.jar) en local : 0 erreur |
-| | 2 | | | |
+| 13:24 | 2 | `formulaire.html` construite en 4 étapes avec l'IA, chaque étape relue et validée (voir journal IA, échange 6) : même squelette que `liste.html`, champs nom, e-mail, équipement, dates, remarques et bouton d'envoi ; tests de la validation native dans le navigateur | Aucune | Tests réussis ; validation vnu.jar : 0 erreur |
 | | 3 | | | |
 | | 4 | | | |
 | | 5 | | | |
@@ -48,6 +48,8 @@ Une ligne par étape, remplie pendant le travail.
 **Partie 2 : quelle différence entre `id` et `name` ? Laquelle servira à PHP ?**
 
 > Réponse :
+> - `id` : identifie un élément de manière unique dans une page HTML. Utilisé notamment par CSS et JavaScript.
+> - `name` : définit le nom du champ envoyé au serveur lors de la soumission d'un formulaire, utilisé dans PHP.
 
 **Partie 4 : à quelle largeur la navigation se replie-t-elle ? Quelle classe commande ce seuil ?**
 
@@ -108,6 +110,16 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 - **Réponse rejetée ou modifiée** : précisions proposées par l'IA sur mes réponses aux questions (`meta viewport`, `thead`/`tbody`) non retenues : j'ai gardé mes réponses telles quelles.
 - **Vérification effectuée** : relecture des phrases choisies, conformes à ce que j'ai fait
 - **Apprentissage** :
+
+### Échange n° 6
+
+- **Partie / niveau** : partie 2, niveau 1
+- **Essai seul avant le prompt** : aucun
+- **Prompt envoyé** : « Tu vas me faire la suite mais petit à petit » (Claude), puis « Oui, étape 2 », « Oui, étape 3 »…
+- **Réponse retenue** : `formulaire.html` écrite par l'IA en 4 étapes expliquées (squelette ; champs nom et e-mail ; liste des équipements et dates ; remarques et bouton). Chaque étape a été relue et validée par moi avant de passer à la suivante.
+- **Réponse rejetée ou modifiée** :
+- **Vérification effectuée** : relecture du code à chaque étape ; tests faits par moi dans le navigateur (envoi avec champs vides, e-mail sans `@`, clic sur les `label`, envoi complet) : tout fonctionne ; validation vnu.jar : 0 erreur
+- **Apprentissage** : J'ai pu me ressouvenir des formes de base des formulaires, que j'avais un peu oubliées, parce que ça fait longtemps que je n'ai pas fait moi-même de formulaire.
 
 *(Dupliquez le bloc autant de fois que nécessaire.)*
 
