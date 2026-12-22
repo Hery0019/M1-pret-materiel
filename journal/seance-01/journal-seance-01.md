@@ -121,6 +121,16 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 - **Vérification effectuée** : relecture du code à chaque étape ; tests faits par moi dans le navigateur (envoi avec champs vides, e-mail sans `@`, clic sur les `label`, envoi complet) : tout fonctionne ; validation vnu.jar : 0 erreur
 - **Apprentissage** : J'ai pu me ressouvenir des formes de base des formulaires, que j'avais un peu oubliées, parce que ça fait longtemps que je n'ai pas fait moi-même de formulaire.
 
+### Échange n° 7
+
+- **Partie / niveau** : partie 3, niveau 2
+- **Essai seul avant le prompt** : `liste.html` habillée moi-même avec Bootstrap à partir de la documentation : en-tête bleu, tableau dans une carte (`card`), lignes rayées et survol, pastilles de couleur pour l'état, `table-responsive`, pied de page sombre.
+- **Prompt envoyé** : « J'ai fini liste.html, vérifie mon code », puis « Applique-les » (Claude)
+- **Réponse retenue** : relecture point par point du cahier des charges, puis 4 corrections appliquées par l'IA à ma demande : vraie barre `navbar` responsive (marque, bouton de repli, lien actif avec `aria-current="page"`) ; bouton « Voir » en `btn-outline-primary` ; ajout du lien vers `css/style.css` après Bootstrap ; pied de page discret (`text-body-secondary`, `border-top`).
+- **Réponse rejetée ou modifiée** : petites remarques non appliquées pour l'instant (`caption` remplacée par un `<p>`, `text-muted` à remplacer par `text-body-secondary`).
+- **Vérification effectuée** : validation vnu.jar : 0 erreur ; test dans le navigateur : menu replié sous 992 px, ouverture par le bouton « ☰ », lien « Équipements » mis en évidence.
+- **Apprentissage** :
+
 *(Dupliquez le bloc autant de fois que nécessaire.)*
 
 ---
