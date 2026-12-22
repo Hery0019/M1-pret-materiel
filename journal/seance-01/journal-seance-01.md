@@ -61,23 +61,33 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 1
 
-- **Partie / niveau** :
-- **Essai seul avant le prompt** (durée, résultat) :
-- **Prompt envoyé** :
-- **Réponse retenue** (résumé) :
-- **Réponse rejetée ou modifiée**, avec la raison :
-- **Vérification effectuée** (documentation, test dans le navigateur, validateur) :
-- **Apprentissage** (une phrase, avec vos mots) :
+- **Partie / niveau** : partie 1, niveau 1
+- **Essai seul avant le prompt** (durée, résultat) : aucun, explication demandée avant de commencer
+- **Prompt envoyé** : « Explique-moi la partie 1 » (Claude)
+- **Réponse retenue** (résumé) : rôle de `lang`, `charset` et `meta viewport` ; les 4 balises sémantiques (en-tête, navigation, contenu principal, pied de page) ; différence entre `thead` (titres, `th`) et `tbody` (données, `td`). L'IA a donné des pistes, pas les réponses des trous.
+- **Réponse rejetée ou modifiée**, avec la raison : aucune
+- **Vérification effectuée** (documentation, test dans le navigateur, validateur) : relecture du TP
+- **Apprentissage** (une phrase, avec vos mots) : *à compléter*
 
 ### Échange n° 2
 
-- **Partie / niveau** :
-- **Essai seul avant le prompt** :
-- **Prompt envoyé** :
-- **Réponse retenue** :
-- **Réponse rejetée ou modifiée** :
-- **Vérification effectuée** :
-- **Apprentissage** :
+- **Partie / niveau** : partie 1, niveau 1
+- **Essai seul avant le prompt** : aucun
+- **Prompt envoyé** : « Vas-y pour la partie 1 » (Claude)
+- **Réponse retenue** : aucune
+- **Réponse rejetée ou modifiée** : rejetée en entier. L'IA avait écrit `liste.html` complète, ce que le niveau 1 interdit. J'ai fait annuler le commit, vider le fichier, puis j'ai écrit la page moi-même.
+- **Vérification effectuée** : fichier vide et journal revenu au modèle après l'annulation
+- **Apprentissage** : *à compléter*
+
+### Échange n° 3
+
+- **Partie / niveau** : partie 1, niveau 1
+- **Essai seul avant le prompt** : *durée à compléter*. Page `liste.html` écrite à la main, avec en plus une légende (`caption`), `scope="col"` sur les en-têtes et un `tfoot` pour le total.
+- **Prompt envoyé** : « J'ai fini liste.html, vérifie mon code » (Claude)
+- **Réponse retenue** : structure correcte, balises bien fermées, encodage UTF-8, affichage correct dans le navigateur. Point à corriger : l'attribut `border="1"` sur `<table>` est obsolète en HTML5 et devrait être signalé par le validateur W3C ; la bordure se fait en CSS (ou avec Bootstrap en partie 3).
+- **Réponse rejetée ou modifiée** : *à compléter*
+- **Vérification effectuée** : affichage dans le navigateur ; validateur W3C indisponible (erreur 503), à refaire
+- **Apprentissage** : *à compléter*
 
 *(Dupliquez le bloc autant de fois que nécessaire.)*
 
