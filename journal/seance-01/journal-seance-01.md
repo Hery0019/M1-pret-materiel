@@ -141,6 +141,16 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 - **Vérification effectuée** : validation vnu.jar des deux pages : 0 erreur ; navigation identique sur `liste.html` et `formulaire.html` (seul le lien actif change). Rendu Bootstrap à vérifier dans mon navigateur (bloqué dans l'aperçu de l'IA).
 - **Apprentissage** :
 
+### Échange n° 9
+
+- **Partie / niveau** : partie 4, niveau 2
+- **Essai seul avant le prompt** : aucun
+- **Prompt envoyé** : « Fais les captures pour moi » (Claude)
+- **Réponse retenue** : 6 captures faites par l'IA avec Chrome en mode sans fenêtre (`liste` et `formulaire` à 360, 768 et 1280 px), rangées dans `journal/seance-01/captures/`. Observations : à 360 px, menu replié et tableau qui défile horizontalement dans sa carte grâce à `table-responsive` (pas de débordement de la page) ; à 768 px, menu encore replié mais dates déjà côte à côte ; à 1280 px, liens visibles et lien actif mis en évidence.
+- **Réponse rejetée ou modifiée** :
+- **Vérification effectuée** : captures relues par l'IA ; champs de date affichés `mm/dd/yyyy` car le Chrome des captures est en anglais (en français : `jj/mm/aaaa`).
+- **Apprentissage** :
+
 *(Dupliquez le bloc autant de fois que nécessaire.)*
 
 ---
