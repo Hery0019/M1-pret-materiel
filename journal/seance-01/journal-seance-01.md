@@ -2,11 +2,11 @@
 
 | | |
 |---|---|
-| **Numéro ETU** | |
-| **Nom et prénom** | |
-| **Date** | |
+| **Numéro ETU** | ETU2512 |
+| **Nom et prénom** | RAKOTONARIVO Herinirina Olivier |
+| **Date** | 22/12/2026 |
 | **Durée réelle** | |
-| **Dépôt public** | |
+| **Dépôt public** | https://github.com/Hery0019/M1-pret-materiel |
 | **Chemin de ce journal** | `journal/seance-01/journal-seance-01.md` |
 | **Dernier commit** | |
 
@@ -32,7 +32,7 @@ Une ligne par étape, remplie pendant le travail.
 
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
-| | 1 | | | |
+| 01:40 | 1 | `liste.html` écrite à la main : squelette complété, 4 équipements (dont un « Prêté » et un « En panne »), ajout d'une légende (`caption`), de `scope="col"` et d'un `tfoot` | Attribut `border="1"` obsolète en HTML5 ; validateur W3C en ligne indisponible (503) | `border` retiré ; page validée avec le Nu Html Checker (vnu.jar) en local : 0 erreur |
 | | 2 | | | |
 | | 3 | | | |
 | | 4 | | | |
@@ -43,7 +43,7 @@ Une ligne par étape, remplie pendant le travail.
 
 **Partie 1 : à quoi sert `meta viewport` ? Pourquoi séparer `thead` et `tbody` ?**
 
-> Réponse :
+> Réponse : La balise `<meta name="viewport">` sert à adapter l'affichage d'une page web à la taille de l'écran (ordinateur, tablette, smartphone). On sépare `<thead>` et `<tbody>` pour distinguer l'en-tête du tableau de son contenu.
 
 **Partie 2 : quelle différence entre `id` et `name` ? Laquelle servira à PHP ?**
 
@@ -67,7 +67,7 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 - **Réponse retenue** (résumé) : rôle de `lang`, `charset` et `meta viewport` ; les 4 balises sémantiques (en-tête, navigation, contenu principal, pied de page) ; différence entre `thead` (titres, `th`) et `tbody` (données, `td`). L'IA a donné des pistes, pas les réponses des trous.
 - **Réponse rejetée ou modifiée**, avec la raison : aucune
 - **Vérification effectuée** (documentation, test dans le navigateur, validateur) : relecture du TP
-- **Apprentissage** (une phrase, avec vos mots) : *à compléter*
+- **Apprentissage** (une phrase, avec vos mots) : Les balises sémantiques (`header`, `nav`, `main`, `footer`) donnent un sens à chaque zone de la page, contrairement à `div`. *(Formulation proposée par l'IA, choisie par moi.)*
 
 ### Échange n° 2
 
@@ -77,17 +77,37 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 - **Réponse retenue** : aucune
 - **Réponse rejetée ou modifiée** : rejetée en entier. L'IA avait écrit `liste.html` complète, ce que le niveau 1 interdit. J'ai fait annuler le commit, vider le fichier, puis j'ai écrit la page moi-même.
 - **Vérification effectuée** : fichier vide et journal revenu au modèle après l'annulation
-- **Apprentissage** : *à compléter*
+- **Apprentissage** : Écrire la page à la main m'a obligé à réfléchir au rôle de chaque balise, ce qu'une copie ne fait pas. *(Formulation proposée par l'IA, choisie par moi.)*
 
 ### Échange n° 3
 
 - **Partie / niveau** : partie 1, niveau 1
-- **Essai seul avant le prompt** : *durée à compléter*. Page `liste.html` écrite à la main, avec en plus une légende (`caption`), `scope="col"` sur les en-têtes et un `tfoot` pour le total.
+- **Essai seul avant le prompt** : 20 min. Page `liste.html` écrite à la main, avec en plus une légende (`caption`), `scope="col"` sur les en-têtes et un `tfoot` pour le total.
 - **Prompt envoyé** : « J'ai fini liste.html, vérifie mon code » (Claude)
 - **Réponse retenue** : structure correcte, balises bien fermées, encodage UTF-8, affichage correct dans le navigateur. Point à corriger : l'attribut `border="1"` sur `<table>` est obsolète en HTML5 et devrait être signalé par le validateur W3C ; la bordure se fait en CSS (ou avec Bootstrap en partie 3).
-- **Réponse rejetée ou modifiée** : *à compléter*
-- **Vérification effectuée** : affichage dans le navigateur ; validateur W3C indisponible (erreur 503), à refaire
-- **Apprentissage** : *à compléter*
+- **Réponse rejetée ou modifiée** : Aucune : j'ai retiré `border="1"` comme conseillé. *(Formulation proposée par l'IA, choisie par moi.)*
+- **Vérification effectuée** : affichage dans le navigateur ; site du validateur W3C indisponible (erreur 503), page validée ensuite avec le Nu Html Checker (vnu.jar) en local : 0 erreur
+- **Apprentissage** : Une page peut s'afficher correctement et être quand même non conforme : le validateur le révèle, pas le navigateur. *(Formulation proposée par l'IA, choisie par moi.)*
+
+### Échange n° 4
+
+- **Partie / niveau** : partie 1, niveau 1
+- **Essai seul avant le prompt** : site validator.w3.org essayé, indisponible (erreur 503)
+- **Prompt envoyé** : « Puisque validator.w3.org ne marche pas, que proposes-tu ? » (Claude)
+- **Réponse retenue** : utiliser le Nu Html Checker (`vnu.jar`), le même moteur que validator.w3.org, en local avec Java. Fichier téléchargé depuis la page officielle du projet sur GitHub, empreinte SHA-1 vérifiée, rangé hors du dépôt.
+- **Réponse rejetée ou modifiée** : première commande lancée depuis le mauvais dossier (`no matches found`) ; relancée depuis `M1-pret-materiel` sur `seance-01/liste.html` seulement, les autres pages étant encore vides.
+- **Vérification effectuée** : `java -jar vnu.jar seance-01/liste.html` lancé moi-même dans le terminal : aucun message, donc 0 erreur.
+- **Apprentissage** :
+
+### Échange n° 5
+
+- **Partie / niveau** : partie 1, remplissage du journal
+- **Essai seul avant le prompt** : réponses aux deux questions du TP écrites moi-même
+- **Prompt envoyé** : « Pose-moi les questions », puis « Propose-moi » pour les champs « Apprentissage » (Claude)
+- **Réponse retenue** : deux formulations proposées par champ ; choisies : 1a, 2b, 3a, 3a. Durée de l'essai seul (20 min) et heure de début (01:40) données par moi.
+- **Réponse rejetée ou modifiée** : précisions proposées par l'IA sur mes réponses aux questions (`meta viewport`, `thead`/`tbody`) non retenues : j'ai gardé mes réponses telles quelles.
+- **Vérification effectuée** : relecture des phrases choisies, conformes à ce que j'ai fait
+- **Apprentissage** :
 
 *(Dupliquez le bloc autant de fois que nécessaire.)*
 
