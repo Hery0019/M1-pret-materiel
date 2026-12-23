@@ -18,11 +18,11 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 | Compétence | 1 | 2 | 3 | 4 |
 |---|---|---|---|---|
-| Structure d'une page HTML | ☐ | ☐ | ☐ | ☐ |
-| Formulaire HTML | ☐ | ☐ | ☐ | ☐ |
-| CSS (sélecteurs, boîte, priorité) | ☐ | ☐ | ☐ | ☐ |
-| Grille Bootstrap | ☐ | ☐ | ☐ | ☐ |
-| Tests responsive | ☐ | ☐ | ☐ | ☐ |
+| Structure d'une page HTML | ☐ | ☐ | ☑ | ☐ |
+| Formulaire HTML | ☐ | ☐ | ☐ | ☑ |
+| CSS (sélecteurs, boîte, priorité) | ☐ | ☑ | ☐ | ☐ |
+| Grille Bootstrap | ☐ | ☑ | ☐ | ☐ |
+| Tests responsive | ☐ | ☐ | ☑ | ☐ |
 
 ---
 
@@ -34,9 +34,9 @@ Une ligne par étape, remplie pendant le travail.
 |---|---|---|---|---|
 | 01:40 | 1 | `liste.html` écrite à la main : squelette complété, 4 équipements (dont un « Prêté » et un « En panne »), ajout d'une légende (`caption`), de `scope="col"` et d'un `tfoot` | Attribut `border="1"` obsolète en HTML5 ; validateur W3C en ligne indisponible (503) | `border` retiré ; page validée avec le Nu Html Checker (vnu.jar) en local : 0 erreur |
 | 13:24 | 2 | `formulaire.html` construite en 4 étapes avec l'IA, chaque étape relue et validée (voir journal IA, échange 6) : même squelette que `liste.html`, champs nom, e-mail, équipement, dates, remarques et bouton d'envoi ; tests de la validation native dans le navigateur | Aucune | Tests réussis ; validation vnu.jar : 0 erreur |
-| | 3 | | | |
-| | 4 | | | |
-| | 5 | | | |
+| 14:56 | 3 | `liste.html` puis `formulaire.html` habillées avec Bootstrap (30 min) : `navbar`, carte (`card`), tableau rayé, pastilles d'état, champs `form-control` et `form-select` ; relecture par l'IA puis corrections (voir journal IA, échanges 7 et 8) | Je ne me souvenais plus des classes Bootstrap à écrire | Recherche dans la documentation Bootstrap sur internet ; validation vnu.jar : 0 erreur |
+| 15:50 | 4 | Captures de `liste.html` et `formulaire.html` à 360, 768 et 1280 px (10 min), puis le 23/12 captures de `detail.html` ; observation du repli du menu et du défilement du tableau | Aucune | 9 captures rangées dans `journal/seance-01/captures/` |
+| 08:47 (23/12) | 5 | `detail.html` construite d'après la maquette, relue puis corrigée par l'IA à ma demande (voir journal IA, échange 10) : même `navbar` et même pied de page, lien « Retour à la liste », carte avec pastille, bouton « Emprunter », historique des prêts | J'avais copié une ancienne version de la page : ancien en-tête et pied de page, historique absent | Corrections appliquées ; validation vnu.jar des trois pages : 0 erreur |
 | | 6 | | | |
 
 ### Questions posées par le TP
@@ -53,7 +53,7 @@ Une ligne par étape, remplie pendant le travail.
 
 **Partie 4 : à quelle largeur la navigation se replie-t-elle ? Quelle classe commande ce seuil ?**
 
-> Réponse :
+> Réponse : La navigation se replie selon la valeur indiquée dans l'attribut `class` : `navbar-expand-lg`, qui signifie « expand large ». Ce seuil correspond au point de rupture `lg` de Bootstrap : 992 px. En dessous, les liens sont repliés derrière le bouton « ☰ ».
 
 ---
 
@@ -99,7 +99,7 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 - **Réponse retenue** : utiliser le Nu Html Checker (`vnu.jar`), le même moteur que validator.w3.org, en local avec Java. Fichier téléchargé depuis la page officielle du projet sur GitHub, empreinte SHA-1 vérifiée, rangé hors du dépôt.
 - **Réponse rejetée ou modifiée** : première commande lancée depuis le mauvais dossier (`no matches found`) ; relancée depuis `M1-pret-materiel` sur `seance-01/liste.html` seulement, les autres pages étant encore vides.
 - **Vérification effectuée** : `java -jar vnu.jar seance-01/liste.html` lancé moi-même dans le terminal : aucun message, donc 0 erreur.
-- **Apprentissage** :
+- **Apprentissage** : Le validateur en ligne n'est pas le seul moyen : le même moteur peut tourner sur mon ordinateur. *(Formulation proposée par l'IA, choisie par moi.)*
 
 ### Échange n° 5
 
@@ -109,7 +109,7 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 - **Réponse retenue** : deux formulations proposées par champ ; choisies : 1a, 2b, 3a, 3a. Durée de l'essai seul (20 min) et heure de début (01:40) données par moi.
 - **Réponse rejetée ou modifiée** : précisions proposées par l'IA sur mes réponses aux questions (`meta viewport`, `thead`/`tbody`) non retenues : j'ai gardé mes réponses telles quelles.
 - **Vérification effectuée** : relecture des phrases choisies, conformes à ce que j'ai fait
-- **Apprentissage** :
+- **Apprentissage** : Noter chaque échange avec l'IA m'oblige à distinguer ce que j'ai fait de ce qu'elle a fait. *(Formulation proposée par l'IA, choisie par moi.)*
 
 ### Échange n° 6
 
@@ -117,7 +117,7 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 - **Essai seul avant le prompt** : aucun
 - **Prompt envoyé** : « Tu vas me faire la suite mais petit à petit » (Claude), puis « Oui, étape 2 », « Oui, étape 3 »…
 - **Réponse retenue** : `formulaire.html` écrite par l'IA en 4 étapes expliquées (squelette ; champs nom et e-mail ; liste des équipements et dates ; remarques et bouton). Chaque étape a été relue et validée par moi avant de passer à la suivante.
-- **Réponse rejetée ou modifiée** :
+- **Réponse rejetée ou modifiée** : aucune
 - **Vérification effectuée** : relecture du code à chaque étape ; tests faits par moi dans le navigateur (envoi avec champs vides, e-mail sans `@`, clic sur les `label`, envoi complet) : tout fonctionne ; validation vnu.jar : 0 erreur
 - **Apprentissage** : J'ai pu me ressouvenir des formes de base des formulaires, que j'avais un peu oubliées, parce que ça fait longtemps que je n'ai pas fait moi-même de formulaire.
 
@@ -129,7 +129,7 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 - **Réponse retenue** : relecture point par point du cahier des charges, puis 4 corrections appliquées par l'IA à ma demande : vraie barre `navbar` responsive (marque, bouton de repli, lien actif avec `aria-current="page"`) ; bouton « Voir » en `btn-outline-primary` ; ajout du lien vers `css/style.css` après Bootstrap ; pied de page discret (`text-body-secondary`, `border-top`).
 - **Réponse rejetée ou modifiée** : petites remarques non appliquées pour l'instant (`caption` remplacée par un `<p>`, `text-muted` à remplacer par `text-body-secondary`).
 - **Vérification effectuée** : validation vnu.jar : 0 erreur ; test dans le navigateur : menu replié sous 992 px, ouverture par le bouton « ☰ », lien « Équipements » mis en évidence.
-- **Apprentissage** :
+- **Apprentissage** : Une vraie `navbar` Bootstrap se replie toute seule sur petit écran, contrairement à une simple liste de liens. *(Formulation proposée par l'IA, choisie par moi.)*
 
 ### Échange n° 8
 
@@ -139,7 +139,7 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 - **Réponse retenue** : formulaire conforme au cahier des charges (points 5 et 6) ; corrections appliquées par l'IA à ma demande : même barre `navbar` que `liste.html` avec « Nouveau prêt » en lien actif, ajout du lien vers `css/style.css`, pied de page discret identique à `liste.html`, ligne vide avant `<!DOCTYPE html>` retirée.
 - **Réponse rejetée ou modifiée** : remarque sur le `placeholder` « Entrez votre nom » non appliquée pour l'instant.
 - **Vérification effectuée** : validation vnu.jar des deux pages : 0 erreur ; navigation identique sur `liste.html` et `formulaire.html` (seul le lien actif change). Rendu Bootstrap à vérifier dans mon navigateur (bloqué dans l'aperçu de l'IA).
-- **Apprentissage** :
+- **Apprentissage** : Les pages d'un même site doivent partager la même navigation : seul le lien actif change. *(Formulation proposée par l'IA, choisie par moi.)*
 
 ### Échange n° 9
 
@@ -147,9 +147,39 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 - **Essai seul avant le prompt** : aucun
 - **Prompt envoyé** : « Fais les captures pour moi » (Claude)
 - **Réponse retenue** : 6 captures faites par l'IA avec Chrome en mode sans fenêtre (`liste` et `formulaire` à 360, 768 et 1280 px), rangées dans `journal/seance-01/captures/`. Observations : à 360 px, menu replié et tableau qui défile horizontalement dans sa carte grâce à `table-responsive` (pas de débordement de la page) ; à 768 px, menu encore replié mais dates déjà côte à côte ; à 1280 px, liens visibles et lien actif mis en évidence.
-- **Réponse rejetée ou modifiée** :
+- **Réponse rejetée ou modifiée** : aucune
 - **Vérification effectuée** : captures relues par l'IA ; champs de date affichés `mm/dd/yyyy` car le Chrome des captures est en anglais (en français : `jj/mm/aaaa`).
-- **Apprentissage** :
+- **Apprentissage** : `table-responsive` fait défiler le tableau dans sa carte au lieu de faire déborder toute la page. *(Formulation proposée par l'IA, choisie par moi.)*
+
+### Échange n° 10
+
+- **Partie / niveau** : partie 5, niveau 2
+- **Essai seul avant le prompt** : 30 min. Première version de `detail.html` écrite seul : carte centrée, titre et pastille alignés avec `d-flex`, tableau des caractéristiques, boutons « Retour à la liste » et « Effectuer un prêt ».
+- **Prompt envoyé** : « Explique-moi la partie 5 », puis « J'ai fini detail.html, vérifie mon code », puis « Corrige STP » (Claude)
+- **Réponse retenue** : relecture en 10 points classés par importance, puis corrections appliquées par l'IA à ma demande : même `navbar` et même pied de page que les deux autres pages, lien vers `css/style.css`, lien « ← Retour à la liste » au-dessus de la carte, titre « VP-001 · Vidéoprojecteur » avec la salle en ligne discrète, doublons retirés du tableau et `scope="row"` ajouté, largeur des intitulés déplacée dans `style.css`, bouton « Emprunter », section « Historique des prêts » (`list-group`, balises `time`), ligne vide avant `<!DOCTYPE html>` retirée.
+- **Réponse rejetée ou modifiée** : date d'acquisition gardée (15/03/2025) au lieu de « 2023 » de la maquette.
+- **Vérification effectuée** : validation vnu.jar des trois pages : 0 erreur ; rendu contrôlé à 360 et 1280 px.
+- **Apprentissage** : Copier une ancienne page fait reprendre aussi ses anciens défauts : il faut repartir de la version à jour. *(Formulation proposée par l'IA, choisie par moi.)*
+
+### Échange n° 11
+
+- **Partie / niveau** : parties 4 et 5, niveau 2
+- **Essai seul avant le prompt** : aucun
+- **Prompt envoyé** : « Vas-y, essaie avec le validator local », puis « Oui, télécharge », puis « Oui, fais-les » (Claude)
+- **Réponse retenue** : `vnu.jar` absent de mon ordinateur, retéléchargé depuis la page officielle du projet sur GitHub, empreinte SHA-1 vérifiée, rangé hors du dépôt (`m1/outils/`) ; validation des trois pages : 0 erreur. Captures de `detail.html` à 360, 768 et 1280 px faites par l'IA avec Chrome sans fenêtre.
+- **Réponse rejetée ou modifiée** : aucune
+- **Vérification effectuée** : empreinte SHA-1 identique à celle publiée ; captures relues : menu replié à 360 et 768 px, carte plus étroite à 1280 px.
+- **Apprentissage** : Vérifier l'empreinte SHA-1 d'un fichier téléchargé garantit qu'il n'a pas été modifié. *(Formulation proposée par l'IA, choisie par moi.)*
+
+### Échange n° 12
+
+- **Partie / niveau** : remplissage du journal
+- **Essai seul avant le prompt** : réponses données par moi (niveaux de départ, durées, difficultés, réponse à la question de la partie 4)
+- **Prompt envoyé** : « Pose-moi les questions pour le journal », puis « Propose-moi » pour les champs « Apprentissage » (Claude)
+- **Réponse retenue** : mes réponses mises en forme par l'IA. Réponse de la partie 4 complétée par moi (992 px) après que l'IA a signalé qu'il manquait la largeur.
+- **Réponse rejetée ou modifiée** : aucune
+- **Vérification effectuée** : relecture du journal
+- **Apprentissage** : Répondre seul aux questions avant de demander de l'aide m'a montré ce qui me manquait encore, comme les 992 px. *(Formulation proposée par l'IA, choisie par moi.)*
 
 *(Dupliquez le bloc autant de fois que nécessaire.)*
 
