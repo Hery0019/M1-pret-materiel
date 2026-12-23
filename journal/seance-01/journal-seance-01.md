@@ -5,7 +5,7 @@
 | **Numéro ETU** | ETU2512 |
 | **Nom et prénom** | RAKOTONARIVO Herinirina Olivier |
 | **Date** | 22/12/2026 |
-| **Durée réelle** | |
+| **Durée réelle** | 7 h (5 h le 22/12, 2 h le 23/12) |
 | **Dépôt public** | https://github.com/Hery0019/M1-pret-materiel |
 | **Chemin de ce journal** | `journal/seance-01/journal-seance-01.md` |
 | **Dernier commit** | |
@@ -37,7 +37,7 @@ Une ligne par étape, remplie pendant le travail.
 | 14:56 | 3 | `liste.html` puis `formulaire.html` habillées avec Bootstrap (30 min) : `navbar`, carte (`card`), tableau rayé, pastilles d'état, champs `form-control` et `form-select` ; relecture par l'IA puis corrections (voir journal IA, échanges 7 et 8) | Je ne me souvenais plus des classes Bootstrap à écrire | Recherche dans la documentation Bootstrap sur internet ; validation vnu.jar : 0 erreur |
 | 15:50 | 4 | Captures de `liste.html` et `formulaire.html` à 360, 768 et 1280 px (10 min), puis le 23/12 captures de `detail.html` ; observation du repli du menu et du défilement du tableau | Aucune | 9 captures rangées dans `journal/seance-01/captures/` |
 | 08:47 (23/12) | 5 | `detail.html` construite d'après la maquette, relue puis corrigée par l'IA à ma demande (voir journal IA, échange 10) : même `navbar` et même pied de page, lien « Retour à la liste », carte avec pastille, bouton « Emprunter », historique des prêts | J'avais copié une ancienne version de la page : ancien en-tête et pied de page, historique absent | Corrections appliquées ; validation vnu.jar des trois pages : 0 erreur |
-| | 6 | | | |
+| 09:00 (23/12) | 6 | Défi B, charte ITU (30 min) : variables `--bs-primary` et `--bs-success` redéfinies dans `style.css`, puis variables des boutons (`.btn-primary`, `.btn-outline-primary`) ; `text-dark` sur les pastilles « Disponible » ; captures refaites (voir journal IA, échange 13) | Les boutons ne changeaient pas de couleur malgré `--bs-primary` | Variables propres aux boutons trouvées dans la documentation (page « Buttons », partie « Variables ») ; validation vnu.jar : 0 erreur |
 
 ### Questions posées par le TP
 
@@ -181,6 +181,26 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 - **Vérification effectuée** : relecture du journal
 - **Apprentissage** : Répondre seul aux questions avant de demander de l'aide m'a montré ce qui me manquait encore, comme les 992 px. *(Formulation proposée par l'IA, choisie par moi.)*
 
+### Échange n° 13
+
+- **Partie / niveau** : partie 6, niveau 3 (défi B)
+- **Essai seul avant le prompt** : 30 min à partir de 9 h. `--bs-primary`, `--bs-primary-rgb`, `--bs-success` et `--bs-success-rgb` redéfinies dans `style.css` après recherche dans la documentation Bootstrap.
+- **Prompt envoyé** : « J'ai fini style.css, vérifie mon code », puis « J'viens de corriger » (Claude)
+- **Réponse retenue** : première relecture : navbar et pastilles bien passées aux couleurs ITU, mais boutons restés dans le bleu Bootstrap, car ils ont leurs propres variables (`--bs-btn-…`) ; texte blanc sur le vert peu lisible (contraste 2,45:1). Corrections faites par moi : variables redéfinies sur `.btn-primary` et `.btn-outline-primary` avec `var(--bs-primary)`, `text-dark` sur les pastilles « Disponible », commentaire « Charte ITU ». Deuxième relecture : défi réussi ; remarque sur les couleurs de survol trop proches du bleu de base. Les 9 captures ont été refaites par l'IA à ma demande.
+- **Réponse rejetée ou modifiée** : aucune
+- **Vérification effectuée** : rendu des trois pages contrôlé sur les captures ; validation vnu.jar : 0 erreur.
+- **Apprentissage** : Changer `--bs-primary` ne suffit pas : chaque composant Bootstrap peut avoir ses propres variables, qu'il faut vérifier dans la documentation. *(Formulation proposée par l'IA, choisie par moi.)*
+
+### Échange n° 14
+
+- **Partie / niveau** : page d'accueil (`index.html`), hors parties du TP
+- **Essai seul avant le prompt** : aucun. Choix fait par moi : page d'accueil simple plutôt que retirer le lien « Accueil ».
+- **Prompt envoyé** : « Page d'accueil simple », puis « Écris-la » (Claude)
+- **Réponse retenue** : `index.html` écrite par l'IA : même `navbar` et même pied de page que les autres pages, avec « Accueil » en lien actif ; carte centrée avec un titre « Bienvenue », une phrase de présentation (`lead`) et deux boutons, « Voir les équipements » (`btn-primary`) et « Nouveau prêt » (`btn-outline-primary`), empilés sur mobile et côte à côte à partir de 576 px (`d-grid gap-2 d-sm-flex`).
+- **Réponse rejetée ou modifiée** : aucune
+- **Vérification effectuée** : validation vnu.jar des quatre pages : 0 erreur ; rendu contrôlé à 360 et 1280 px.
+- **Apprentissage** : Le suffixe d'une classe Bootstrap (`sm`, `md`, `lg`) indique à partir de quelle largeur elle s'applique : `d-grid d-sm-flex` empile sur mobile et aligne au-delà. *(Formulation proposée par l'IA, choisie par moi.)*
+
 *(Dupliquez le bloc autant de fois que nécessaire.)*
 
 ---
@@ -189,16 +209,25 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 | Symptôme ou message | Cause trouvée | Correction | Comment l'éviter |
 |---|---|---|---|
-| | | | |
+| Le validateur signale l'attribut `border` sur `<table>` | `border="1"` est obsolète en HTML5 | Attribut retiré ; bordures faites avec Bootstrap (`table-bordered`) | Pour la mise en forme, utiliser le CSS, pas les attributs HTML |
+| validator.w3.org répond « erreur 503 » | Site du validateur indisponible | Validation en local avec `vnu.jar`, même moteur | Garder `vnu.jar` hors du dépôt comme solution de secours |
+| `no matches found` en lançant `vnu.jar` | Commande lancée depuis le mauvais dossier | Commande relancée depuis `M1-pret-materiel` | Vérifier le dossier courant (`pwd`) avant de lancer une commande avec des chemins relatifs |
+| Sur `detail.html`, navigation et pied de page différents des autres pages, historique absent | Ancienne version de la page copiée | Navbar et pied de page repris de `liste.html`, historique ajouté | Partir de la version à jour d'une page, et la comparer aux autres avant de commiter |
+| Boutons restés dans le bleu Bootstrap malgré `--bs-primary` | Les boutons ont leurs propres variables (`--bs-btn-…`), qui ne lisent pas `--bs-primary` | Variables redéfinies sur `.btn-primary` et `.btn-outline-primary` | Vérifier dans la documentation quelles variables un composant utilise vraiment |
+| Texte blanc peu lisible sur la pastille verte | Contraste de 2,45:1, sous le minimum de 4,5:1 | `text-dark` ajouté : contraste d'environ 8,6:1 | Vérifier le contraste à chaque changement de couleur de fond |
 
 ---
 
 ## 5. Défi de niveau 3 (si réalisé)
 
-- **Défi choisi** (A, B, C ou D) :
-- **Démarche suivie** :
-- **Résultat** (captures dans `journal/seance-01/captures/`) :
-- **Limites constatées** :
+- **Défi choisi** (A, B, C ou D) : B, charte ITU (bleu `#222E76`, vert `#76B729`)
+- **Démarche suivie** : essai seul, puis deux relectures par l'IA (voir journal IA, échange 13).
+  - Noms des variables : trouvés dans la documentation Bootstrap, la page « CSS variables » pour `--bs-primary`, puis la partie « Variables » de la page « Buttons » quand les boutons ne changeaient pas.
+  - Choix du vert : le vert évoque déjà « disponible » ou « OK » ; en le mettant sur `success`, la pastille « Disponible » prend la couleur ITU sans perdre son sens.
+  - Choix de `var(--bs-primary)` dans les boutons : la couleur n'est écrite qu'à un seul endroit ; pour la changer, il suffit de modifier `:root`, et tous les boutons suivent.
+  - *(Formulations proposées par l'IA, choisies par moi.)*
+- **Résultat** (captures dans `journal/seance-01/captures/`) : navbar, boutons pleins et boutons à contour au bleu ITU sur les trois pages ; pastilles « Disponible » au vert ITU avec texte sombre ; les 9 captures ont été refaites avec la charte.
+- **Limites constatées** : seules les couleurs passant par des variables CSS changent : la bordure d'un champ au clic reste dans le bleu Bootstrap, car cette couleur est compilée dans le fichier de Bootstrap ; les couleurs de survol et d'appui sont trop proches du bleu de base pour bien se voir. Pour changer complètement le thème, il faudrait recompiler Bootstrap avec Sass, ce qui n'est pas possible quand on le charge par le CDN ; avec les variables CSS, il faut redéfinir les couleurs composant par composant (boutons, focus), ce qui allonge `style.css`.
 
 Pour le défi C (Tailwind), complétez la comparaison :
 
@@ -215,55 +244,55 @@ Pour le défi C (Tailwind), complétez la comparaison :
 
 **1. Quatre balises sémantiques de structure et leur rôle**
 
-> 
+> <header> représente l’en-tête, <nav> une zone de navigation, <main> le contenu principal et <footer> le pied de page.
 
 **2. Pourquoi associer `label` et champ avec `for` et `id` ?**
 
-> 
+> L’association indique clairement le champ décrit par le libellé. Elle améliore l’accessibilité et permet aussi de cliquer sur le libellé pour sélectionner le champ.
 
 **3. Effet de `col-md-6` à 500 px, puis à 900 px**
 
-> 
+> À 500 px, la largeur est inférieure au breakpoint md : la colonne occupe toute la largeur. À 900 px, elle occupe la moitié de la ligne, soit 6 colonnes sur 12.
 
 **4. Différence entre `container` et `container-fluid`**
 
-> 
+>container a une largeur maximale qui varie selon les breakpoints, tandis que container-fluid occupe toute la largeur disponible.
 
 **5. Priorité entre `style.css` et Bootstrap pour une même propriété**
 
-> 
+> Si les règles ont la même importance et la même spécificité, celle chargée en dernier l’emporte. Comme style.css est chargé après Bootstrap, sa règle est prioritaire dans ce cas.
 
 **6. Intérêt et coût d'un framework CSS**
 
-> 
+> Un framework CSS fournit des composants et des classes réutilisables, ce qui accélère la création d’une interface responsive et cohérente. En contrepartie, il faut apprendre ses conventions, charger sa dépendance et parfois adapter ses choix par défaut.
 
 ---
 
 ## 7. Bilan
 
-- **Une notion maintenant claire** :
-- **Une notion encore floue** :
-- **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) :
-- **Part du travail assistée par l'IA** (estimation en %) :
-- **Question à poser en début de séance 2** :
+- **Une notion maintenant claire** : je me suis ressouvenu de comment utiliser Bootstrap et de ce que veut dire chaque classe dans les balises.
+- **Une notion encore floue** : comment utiliser correctement les classes Bootstrap dans les balises, c'est-à-dire quand utiliser telle valeur ou telle autre.
+- **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) : aucune en particulier ; je comprends les lignes en les lisant, mais parfois je n'arrive pas à les écrire moi-même.
+- **Part du travail assistée par l'IA** (estimation en %) : 90 %
+- **Question à poser en début de séance 2** : comment savoir quelle valeur de classe Bootstrap choisir (`col-md-6` ou `col-lg-8`, `mb-3` ou `mb-4`…) ?
 
 ### Niveau perçu après la séance
 
 | Compétence | 1 | 2 | 3 | 4 |
 |---|---|---|---|---|
-| Structure d'une page HTML | ☐ | ☐ | ☐ | ☐ |
-| Formulaire HTML | ☐ | ☐ | ☐ | ☐ |
-| CSS (sélecteurs, boîte, priorité) | ☐ | ☐ | ☐ | ☐ |
-| Grille Bootstrap | ☐ | ☐ | ☐ | ☐ |
-| Tests responsive | ☐ | ☐ | ☐ | ☐ |
+| Structure d'une page HTML | ☐ | ☐ | ☑ | ☐ |
+| Formulaire HTML | ☐ | ☐ | ☐ | ☑ |
+| CSS (sélecteurs, boîte, priorité) | ☐ | ☑ | ☐ | ☐ |
+| Grille Bootstrap | ☐ | ☑ | ☐ | ☐ |
+| Tests responsive | ☐ | ☐ | ☑ | ☐ |
 
 ---
 
 ## 8. Liste de contrôle avant rendu
 
-- [ ] Pages validées sans erreur
-- [ ] Numéro ETU renseigné en tête de journal
-- [ ] Journal placé dans `journal/seance-01/` du dépôt public
-- [ ] Captures à 360, 768 et 1280 px dans `journal/seance-01/captures/`
-- [ ] Sources placées dans `seance-01/`, commits poussés
-- [ ] Tag `seance-01` créé et poussé
+- [x] Pages validées sans erreur
+- [x] Numéro ETU renseigné en tête de journal
+- [x] Journal placé dans `journal/seance-01/` du dépôt public
+- [x] Captures à 360, 768 et 1280 px dans `journal/seance-01/captures/`
+- [x] Sources placées dans `seance-01/`, commits poussés
+- [x] Tag `seance-01` créé et poussé
