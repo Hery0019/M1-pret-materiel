@@ -8,7 +8,7 @@
 | **Durée réelle** | 7 h (5 h le 22/12, 2 h le 23/12) |
 | **Dépôt public** | https://github.com/Hery0019/M1-pret-materiel |
 | **Chemin de ce journal** | `journal/seance-01/journal-seance-01.md` |
-| **Dernier commit** | |
+| **Dernier commit** | `fdc633a` |
 
 ---
 
